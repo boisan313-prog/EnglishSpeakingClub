@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="EnglishSpeakingClub - Câu lạc bộ tiếng Anh Trường THPT Nam Kỳ Khởi Nghĩa. Nơi học sinh rèn luyện kỹ năng giao tiếp tiếng Anh, phát triển sự tự tin và kết nối bạn bè." />
+    <meta name="keywords" content="EnglishSpeakingClub, CLB tiếng Anh, NKKN High School, học tiếng Anh, giao tiếp tiếng Anh" />
+    <meta name="author" content="EnglishSpeakingClub - NKKN High School" />
+    <link rel="icon" href="https://www.facebook.com/share/183SDyhtz4/?mibextid=wwXIfr">
+    <title>EnglishSpeakingClub - Câu Lạc Bộ Tiếng Anh Trường THPT Nam Kỳ Khởi Nghĩa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary-color: #1a5fb4;
+            --secondary-color: #e63946;
+            --accent-color: #2a9d8f;
+            --light-color: #f5f9ff;
+            --dark-color: #333;
+            --gray-color: #666;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --header-height: 72px;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 18px rgba(0,0,0,0.06);
+            --shadow-hover: 0 14px 36px rgba(0,0,0,0.09);
+        }
+         {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            height: var(--header-height);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .logo span {
+            color: var(--secondary-color);
+        }
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        nav a:hover, nav a.active {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+        .search-container {
+            position: relative;
+        }
+        .search-input {
+            padding: 9px 38px 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            width: 240px;
+            font-size: 14px;
+            transition: var(--transition);
+            background: white;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            width: 320px;
+            box-shadow: 0 0 0 4px rgba(85, 141, 211, 0.06);
+        }
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-color);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 6px;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--secondary-color);
+        }
+        .hero {
+            position: relative;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        .hero .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.55);
+        }
+        .hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26,95,180,0.85), rgba(26,95,180,0.85));
+            z-index: 1;
+            mix-blend-mode: multiply;
+        }
+        .hero .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .hero p {
+            font-size: 18px;
+            max-width: 760px;
+            margin: 0 auto 26px;
+            opacity: 0.95;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .hero-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            border: 2px solid var(--secondary-color);
+        }
+        .hero-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .hero-btn.secondary {
+            background-color: transparent;
+            border: 2px solid rgba(255,255,255,0.9);
+        }
+        .hero-btn.secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .content-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+        .content-card:hover .card-img {
+            transform: scale(1.05);
+        }
+        .card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-category {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .card-content h3 {
+            margin-bottom: 12px;
+            color: var(--dark-color);
+            font-size: 18px;
+        }
+        .card-content p {
+            color: var(--gray-color);
+            margin-bottom: 16px;
+            font-size: 14px;
+            flex: 1;
+        }
+        .card-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .card-link:hover {
+            color: var(--secondary-color);
+            gap: 12px;
+        }
+        .content-list {
+            background-color: white;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        .content-list h2 {
+            color: var(--primary-color);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        .list-item {
+            display: flex;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .list-item:hover {
+            background-color: rgba(245, 249, 255, 0.5);
+            padding-left: 8px;
+            padding-right: 8px;
+            margin-left: -8px;
+            margin-right: -8px;
+            border-radius: 4px;
+        }
+        .list-item:last-child { 
+            border-bottom: none; 
+        }
+        .list-icon {
+            color: var(--primary-color);
+            font-size: 24px;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-color);
+            border-radius: 50%;
+        }
+        .list-content h3 { 
+            margin-bottom: 8px; 
+            color: var(--dark-color); 
+        }
+        
+        .list-content p { 
+            color: var(--gray-color); 
+        }
+        .list-content ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        .list-content li {
+            position: relative;
+            padding: 4px 0;
+            color: var(--gray-color);
+        }
+        .list-content li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+        /* Tables */
+        .table-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+        .table-container h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            min-width: 600px; 
+        }  
+        table th {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: left;
+            padding: 14px;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        table td { 
+            padding: 14px; 
+            border-bottom: 1px solid var(--border-color); 
+        }
+        
+        table tr:nth-child(even) { 
+            background-color: var(--light-color); 
+        }
+        
+        table tr { 
+            transition: var(--transition); 
+        }
+        
+        table tr:hover { 
+            background-color: rgba(26,95,180,0.06); 
+        }
+    
+        .contact-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        .contact-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 24px;
+            text-align: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        .contact-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(26,95,180,0.06);
+        }
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #0d4a9b;
+            transform: translateY(-2px);
+        }
+        footer { 
+            background-color: var(--dark-color); 
+            color: white; 
+            padding: 40px 0 20px; 
+        }
+        .footer-content { 
+            display:flex; 
+            flex-wrap:wrap; 
+            gap: 30px; 
+            margin-bottom: 30px; 
+        }      
+        .footer-column { 
+            flex:1; 
+            min-width:220px; 
+        }     
+        .footer-column h3 { 
+            color: white; 
+            margin-bottom: 16px; 
+            font-size: 18px;
+        }
+        
+        .footer-column p, .footer-column a { 
+            color: #bbb; 
+            margin-bottom: 10px; 
+            display:block; 
+            text-decoration:none; 
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover { 
+            color:white; 
+            transform: translateX(5px);
+        }
+        .social-links { 
+            display:flex; 
+            gap:12px; 
+            margin-top: 12px; 
+        }
+        
+        .social-links a { 
+            display:inline-flex; 
+            align-items:center; 
+            justify-content:center; 
+            width:40px; 
+            height:40px; 
+            background-color: rgba(255,255,255,0.08); 
+            border-radius:50%; 
+            color:white; 
+            font-size:18px; 
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover { 
+            background-color: var(--primary-color); 
+            transform: translateY(-3px); 
+        }
+        .copyright { 
+            text-align:center; 
+            padding-top: 20px; 
+            border-top:1px solid rgba(255,255,255,0.06); 
+            color:#bbb; 
+            font-size:14px; 
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        .search-highlight {
+            box-shadow: 0 0 0 6px rgba(42,157,143,0.09);
+            transition: box-shadow .3s ease, transform .2s ease;
+            transform: translateY(-3px);
+            border-radius: 8px;
+        }
+        /* Focus styles */
+        a:focus, button:focus, input:focus, textarea:focus { 
+            outline: 3px solid rgba(26,95,180,0.12); 
+            outline-offset: 2px; 
+        }
+        @media (max-width: 991px) {
+            .header-container { 
+                flex-wrap: wrap; 
+                height: auto; 
+                padding: 12px 0; 
+                gap: 10px; 
+            }
+            .search-input:focus { 
+                width: 100%; 
+            }
+        }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { 
+                display: block; 
+            }
+            nav {
+                display: none;
+                position: absolute;
+                top: calc(var(--header-height));
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+                padding: 14px 20px;
+                z-index: 999;
+            }
+            nav.active { 
+                display: block; 
+            }
+            nav ul { 
+                flex-direction: column; 
+                gap: 8px; 
+            }
+            .main-nav { 
+                width: 100%; 
+                gap: 10px; 
+                flex-wrap: wrap; 
+                align-items:center; 
+            }
+            .search-container { 
+                order: 3; 
+                width: 100%; 
+                margin-top: 6px; 
+            }
+            
+            .hero { 
+                padding: 60px 20px; 
+            }
+            
+            .hero h2 { 
+                font-size: 28px; 
+            }
+            
+            .hero p { 
+                font-size: 16px; 
+            }
+        
+            .form-row { 
+                flex-direction: column; 
+                gap: 16px; 
+            }
+            
+            .search-input { 
+                width: 100%; 
+            }
+            
+            .list-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .list-icon {
+                align-self: flex-start;
+            }
+        }
+        @media (max-width: 576px) {
+            .content-grid { 
+                grid-template-columns: 1fr; 
+            }
+            
+            .hero-buttons { 
+                flex-direction: column; 
+                align-items: center; 
+            }
+            
+            .hero-btn { 
+                width: 100%; 
+                max-width: 300px; 
+            }
+            
+            .content-list,
+            .table-container,
+            .contact-section {
+                padding: 17px;
+            }
+            
+            table th,
+            table td {
+                padding: 10px 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-comments logo-icon" aria-hidden="true"></i>
+                <h1>English<span>Speaking</span>Club</h1>
+            </a>
+            <div class="main-nav" role="navigation" aria-label="Main navigation">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="mainNav" aria-expanded="false" title="Mở menu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#home" class="active">Trang chủ</a></li>
+                        <li><a href="#about">Giới thiệu</a></li>
+                        <li><a href="members.html">Thành viên phụ trách</a></li>
+                        <li><a href="#contact">Liên hệ </a></li>
+                    </ul>
+                </nav>
+                <div class="search-container" title="Tìm kiếm">
+                    <input type="search" class="search-input" id="searchInput" placeholder="Tìm kiếm từ khóa" aria-label="Tìm kiếm" />
+                    <button class="search-btn" id="searchBtn" aria-label="Tìm">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero" id="home">
+            <img class="hero-bg" src="https://blog.cleveracademy.vn/wp-content/uploads/2025/08/song-ngu.jpg" alt="Hero background" loading="lazy" />
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="hero-inner container">
+                <h2>English Speaking Club – NKKN High School</h2>
+                <p>"Speak English with Confidence" – Tự tin giao tiếp tiếng Anh</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="hero-btn">Tìm hiểu thêm</a>
+                    <a href="#contact" class="hero-btn secondary">Tham gia ngay</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Content Grid -->
+            <section class="content-grid" aria-label="Các nội dung nổi bật">
+                <article class="content-card">
+                    <img class="card-img" src="https://scontent.fsgn5-10.fna.fbcdn.net/v/t39.30808-6/590310121_122134833032972174_9044299513247043241_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGnu3_EIS1Fcsq0l3Wv8GKAEC4PMsdb058QLg8yx1vTn0JhKDY7HcO7nhR4Lpga1IG5dEwJw6Y7k5X4KCW7b3_b&_nc_ohc=Dj7gw7r1xMoQ7kNvwE7XW9U&_nc_oc=AdmgS4LeCdGsi2CzqZNBHa2sFwfjWF1zq6lbRXysu3KL21-c4dUJymV5vZ8oV3wX6Cc&_nc_zt=23&_nc_ht=scontent.fsgn5-10.fna&_nc_gid=si6dyHi6Ftvd2TFqVuF-pQ&oh=00_AfsnxhWtlUfeXlfhB6VJ17GMMBraJmdatb8n7AfKwMBn4w&oe=698A86E4" alt="Về CLB" loading="lazy" />
+                    <div class="card-content">
+                        <span class="card-category">Giới thiệu</span>
+                        <h3>Câu Lạc Bộ EnglishSpeakingClub</h3>
+                        <p>English Speaking Club là nơi học sinh rèn luyện kỹ năng giao tiếp tiếng Anh, phát triển sự tự tin và kết nối bạn bè.</p>
+                        <a href="#about" class="card-link">Xem chi tiết <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="content-card">
+                    <img class="card-img" src="https://scontent-hkg4-1.xx.fbcdn.net/v/t39.30808-6/597803584_122137055852972174_6457552419940512531_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEOkpksNP7zCeEFRQvAXnKC8G28tr4RyHvwbby2vhHIe1SOJ-KQPtTpskEA4z3400IFAYZ2Et_8GEmnF2UbePxD&_nc_ohc=6J1-7ToG5_sQ7kNvwHUKqxY&_nc_oc=AdkrJRyz4yXaRmbOQcGha7G6RD14KeleQ4rmynEmfM5OxUX9zQppaP_YLM_IxDWLxYI2yNHr80zt4-ZlvZvR16uL&_nc_zt=23&_nc_ht=scontent-hkg4-1.xx&_nc_gid=zpyuRPQhuQbNREmCHbyHGQ&oh=00_AfvjModP-neePGG1vyTtHVNqLQyh8XNSwCsONwniZRSKOw&oe=6989DCE0" alt="Hoạt động" loading="lazy" />
+                    <div class="card-content">
+                        <span class="card-category">Hoạt động</span>
+                        <h3>Sự kiện & Hoạt động</h3>
+                        <p>Tham gia các buổi giao lưu, thảo luận, trò chơi ngôn ngữ và các sự kiện đặc biệt hàng tuần.</p>
+                        <a href="#activities" class="card-link">Xem hoạt động <i class="fas fa-arrow-right"></i></a>
+                     </div>
+                </article>
+            </section>
+            <section id="about" class="content-list" aria-labelledby="aboutTitle">
+                <h2 id="aboutTitle">Giới thiệu Câu Lạc Bộ</h2>
+                <div class="list-item">
+                    <div class="list-icon"><i class="fas fa-info-circle"></i></div>
+                    <div class="list-content">
+                        <h3>Thông tin chung</h3>
+                        <p><strong>Tên CLB:</strong> English Speaking Club – NKKN High School</p>
+                        <p><strong>Đơn vị phụ trách:</strong> Bộ môn Ngoại ngữ, Trường THPT Nam Kỳ Khởi Nghĩa</p>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-icon"><i class="fas fa-history"></i></div>
+                    <div class="list-content">
+                        <h3>Giới thiệu & quá trình thành lập</h3>
+                        <p>English Speaking Club – NKKN High School là câu lạc bộ tiếng Anh do Bộ môn Ngoại ngữ phụ trách, được thành lập dựa trên nhu cầu học tập và niềm yêu thích tiếng Anh của học sinh.</p>
+                        <p>CLB hướng đến việc rèn luyện kỹ năng giao tiếp, phát triển sự tự tin và tạo môi trường sinh hoạt học tập tích cực.</p>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="list-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="list-content">
+                        <h3>Vai trò</h3>
+                        <ul>
+                            <li>Nâng cao 4 kỹ năng nghe – nói – đọc – viết tiếng Anh.</li>
+                            <li>Tạo môi trường giao tiếp tiếng Anh lành mạnh, thân thiện.</li>
+                            <li>Giúp học sinh tự tin hơn khi sử dụng tiếng Anh.</li>
+                            <li>Rèn luyện kỹ năng giao tiếp và làm việc nhóm.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="activities" class="table-container" aria-labelledby="activitiesTitle">
+                <h2 id="activitiesTitle">Hoạt động tiêu biểu</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hoạt động</th>
+                            <th>Mô tả</th>
+                            <th>Tần suất</th>
+                            <th>Trình độ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Giao lưu tiếng Anh</td>
+                            <td>Thực hành giao tiếp theo chủ đề hàng tuần</td>
+                            <td>Hàng tuần</td>
+                            <td>Tất cả</td>
+                        </tr>
+                        <tr>
+                            <td>Thảo luận nhóm</td>
+                            <td>Thảo luận theo trình độ từ cơ bản đến nâng cao</td>
+                            <td>Hàng tuần</td>
+                            <td>Beginner - Advanced</td>
+                        </tr>
+                        <tr>
+                            <td>Trò chơi ngôn ngữ</td>
+                            <td>Role-play, debate, language games</td>
+                            <td>2 lần/tháng</td>
+                            <td>Tất cả</td>
+                        </tr>
+                        <tr>
+                            <td>Xem phim & thảo luận</td>
+                            <td>Học tiếng Anh qua ngữ cảnh thực tế</td>
+                            <td>1 lần/tháng</td>
+                            <td>Intermediate - Advanced</td>
+                        </tr>
+                        <tr>
+                            <td>Cuộc thi hùng biện</td>
+                            <td>Rèn luyện kỹ năng thuyết trình trước đám đông</td>
+                            <td>1 lần/học kỳ</td>
+                            <td>Tất cả</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="contact" class="contact-section" aria-labelledby="contactTitle">
+                <h2 id="contactTitle" class="text-center mb-30">Thông tin liên hệ và đăng ký</h2>
+
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactName">Họ và tên *</label>
+                                <input type="text" id="contactName" class="form-control" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email *</label>
+                                <input type="email" id="contactEmail" class="form-control" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="contactNumber">Số điện thoại</label>
+                                <input type="tel" id="contactNumber" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Nội dung </label>
+                            <textarea id="contactMessage" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Gửi đăng ký</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EnglishSpeakingClub</h3>
+                    <p>Câu lạc bộ tiếng Anh - Trường THPT Nam Kỳ Khởi Nghĩa</p>
+                    <p>Nơi học sinh rèn luyện kỹ năng giao tiếp, phát triển sự tự tin và kết nối bạn bè.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/17umk8AkDJ/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Liên kết nhanh</h3>
+                    <a href="#home">Trang chủ</a>
+                    <a href="#about">Giới thiệu CLB</a>
+                    <a href="members.html">Thành viên phụ trách</a>
+                    <a href="#activities">Hoạt động</a>
+                    <a href="#contact">Liên hệ & Đăng ký</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Thông tin liên hệ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 269/8 Nguyễn Thị Nhỏ, P16, Q11, Trường THPT Nam Kỳ Khởi Nghĩa</p>
+                    <p><i class="fas fa-envelope"></i> englishclub@nkhn.edu.vn</p>
+                    <p><i class="fas fa-phone"></i><a href="tel: 028 3969 2022" target="_blank" aria-label="PhoneNumbers">028 3969 2022</a>
+                    <p><i class="fas fa-clock"></i> Thứ 7 hàng tuần, tại phòng số 25, 14:00 - 16:00</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 EnglishSpeakingClub - Trường THPT Nam Kỳ Khởi Nghĩa. All rights reserved.</p>
+                <p>"Your English Journey Starts Here"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const navLinks = document.querySelectorAll('nav a');
+        const contactForm = document.getElementById('contactForm');
+
+        mobileMenuBtn.addEventListener('click', function (e) {
+            const icon = mobileMenuBtn.querySelector('i');
+            const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            if (!expanded) {
+                mainNav.classList.add('active');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                mainNav.classList.remove('active');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close mobile nav when click outside
+        document.addEventListener('click', function (e) {
+            if (!mainNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        // Search Functionality
+        function performSearch() {
+            const searchTerm = (searchInput.value || '').trim().toLowerCase();
+            if (!searchTerm) {
+                alert('Vui lòng nhập từ khóa tìm kiếm!');
+                return;
+            }
+
+            const candidates = [];
+
+            // Search in sections
+            document.querySelectorAll('section[id]').forEach(section => {
+                const title = (section.querySelector('h2') || section.querySelector('h3') || {}).textContent || '';
+                const id = section.id || '';
+                if (id.toLowerCase().includes(searchTerm) || title.toLowerCase().includes(searchTerm)) {
+                    candidates.push(section);
+                }
+            });
+
+            // Search in cards & list
+            document.querySelectorAll('.content-card h3, .list-content h3, .card-content h3').forEach(el => {
+                if ((el.textContent || '').toLowerCase().includes(searchTerm)) {
+                    const section = el.closest('section') || el.closest('.content-card') || el;
+                    if (section) candidates.push(section);
+                }
+            });
+
+            // Search in nav links
+            document.querySelectorAll('nav a').forEach(a => {
+                if ((a.textContent || '').toLowerCase().includes(searchTerm)) {
+                    const href = a.getAttribute('href') || '';
+                    if (href.startsWith('#')) {
+                        const target = document.querySelector(href);
+                        if (target) candidates.push(target);
+                    }
+                }
+            });
+
+            // If results found
+            if (candidates.length > 0) {
+                const target = candidates[0];
+                const headerOffset = 90;
+                const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                const offsetPosition = elementPosition - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // highlight temporarily
+                target.classList.add('search-highlight');
+                setTimeout(() => target.classList.remove('search-highlight'), 3000);
+            } else {
+                alert(`Không tìm thấy mục khớp với "${searchTerm}". Vui lòng thử từ khóa khác.`);
+            }
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
+            }
+        });
+
+        // Active Navigation Link management
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                // Close mobile menu if open
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    const headerOffset = 90;
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - headerOffset;
+                    window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();        
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            
+            if (name && email) {
+                alert('Cảm ơn bạn đã đăng ký! English Speaking Club sẽ liên hệ với bạn trong thời gian sớm nhất.');
+                contactForm.reset();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

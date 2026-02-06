@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thành Viên - EnglishSpeakingClub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+:root {
+    --primary-color: #1a5fb4;
+    --secondary-color: #e63946;
+    --accent-color: #2a9d8f;
+    --light-color: #f5f9ff;
+    --dark-color: #333;
+    --gray-color: #666;
+    --border-color: #e0e0e0;
+    --header-height: 72px;
+    --transition: all 0.3s ease;
+    --shadow: 0 4px 18px rgba(0,0,0,0.06);
+    --shadow-hover: 0 14px 36px rgba(0,0,0,0.09);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    background-color: #f9f9f9;
+    overflow-x: hidden;
+}
+ .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+ header {
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    height: var(--header-height);
+}
+ .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+.logo h1 {
+    color: var(--primary-color);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--secondary-color);
+}
+
+.logo-icon {
+    color: var(--primary-color);
+    font-size: 28px;
+}
+ .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+ nav ul {
+    display: flex;
+    list-style: none;
+    gap: 18px;
+}
+
+ nav a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+nav a:hover, nav a.active {
+    background-color: var(--light-color);
+    color: var(--primary-color);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mobile-menu-btn:hover {
+    color: var(--secondary-color);
+}
+
+/* Footer */
+footer { 
+    background-color: var(--dark-color); 
+    color: white; 
+    padding: 40px 0 20px; 
+    margin-top: 60px;
+}
+
+.footer-content { 
+    display:flex; 
+    flex-wrap:wrap; 
+    gap: 30px; 
+    margin-bottom: 30px; 
+}
+
+.footer-column { 
+    flex:1; 
+    min-width:220px; 
+}
+
+.footer-column h3 { 
+    color: white; 
+    margin-bottom: 16px; 
+    font-size: 18px;
+}
+
+.footer-column p, .footer-column a { 
+    color: #bbb; 
+    margin-bottom: 10px; 
+    display:block; 
+    text-decoration:none; 
+    transition: var(--transition);
+}
+
+.footer-column a:hover { 
+    color:white; 
+    transform: translateX(5px);
+}
+
+.social-links { 
+    display:flex; 
+    gap:12px; 
+    margin-top: 12px; 
+}
+
+.social-links a { 
+    display:inline-flex; 
+    align-items:center; 
+    justify-content:center; 
+    width:40px; 
+    height:40px; 
+    background-color: rgba(255,255,255,0.08); 
+    border-radius:50%; 
+    color:white; 
+    font-size:18px; 
+    transition: var(--transition);
+}
+
+.social-links a:hover { 
+    background-color: var(--primary-color); 
+    transform: translateY(-3px); 
+}
+
+.copyright { 
+    text-align:center; 
+    padding-top: 20px; 
+    border-top:1px solid rgba(255,255,255,0.06); 
+    color:#bbb; 
+    font-size:14px; 
+}
+
+/* Utility Classes */
+.text-center {
+    text-align: center;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--secondary-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mobile-menu-btn { 
+        display: block; 
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background-color: white;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+        padding: 14px 20px;
+        z-index: 999;
+    }
+
+    nav.active { 
+        display: block; 
+    }
+
+    nav ul { 
+        flex-direction: column; 
+        gap: 8px; 
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-title h2 {
+        font-size: 26px;
+    }
+}
+        .members-section {
+            padding: 60px 0;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .member-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .member-info {
+            padding: 25px 20px;
+        }
+
+        .member-name {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .member-position {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .member-desc {
+            color: var(--gray-color);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .hero {
+            position: relative;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        .hero .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.55);
+        }
+        .hero .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26,95,180,0.85), rgba(26,95,180,0.85));
+            z-index: 1;
+            mix-blend-mode: multiply;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        @media (max-width: 768px) {
+            .members-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+        @media (max-width: 576px) {
+            .members-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-comments logo-icon" aria-hidden="true"></i>
+                <h1>English<span>Speaking</span>Club</h1>
+            </a>
+            <div class="main-nav">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="mainNav" aria-expanded="false">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html#home">Trang chủ</a></li>
+                        <li><a href="index.html#about">Giới thiệu</a></li>
+                        <li><a href="members.html" class="active">Thành viên</a></li>
+                        <li><a href="index.html#contact">Liên hệ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <img class="hero-bg" src="https://scontent.fsgn10-2.fna.fbcdn.net/v/t39.30808-6/543295160_122115571028972174_1533956094383567632_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeG8ckiSEc-YtsckfPgcIDdokJ6EJo7cqqeQnoQmjtyqp3CDLM5I-ssqUvQQ-gJZ119vruJvRqCVLeaePZreNbh_&_nc_ohc=QwV2_VgwTVsQ7kNvwFFj5If&_nc_oc=Adm7BhDUqWNFUagmsh6Fegh1nwbY1vl_7sdhhviK9HjqrMrpBhkdSM5K4CvddDBOjdzoaMKPNtw-q_RnqxNw2abE&_nc_zt=23&_nc_ht=scontent.fsgn10-2.fna&_nc_gid=OjMoe_FvjsNZTipgOcwXJA&oh=00_AftmA-XNQpS5FgP0nlxX_j59v1HOUbYRaJ9QXigX5pb_tQ&oe=698A1595" alt="English Speaking Club" loading="lazy" />
+            <div class="hero-overlay" aria-hidden="true"></div>
+            
+            <div class="hero-content">
+                <h2>Thành Viên Phụ Trách</h2>
+            </div>
+        </section>
+
+        <section id="members" class="members-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Đội Ngũ Phụ Trách</h2>
+                    <p>Những người đồng hành cùng các bạn trên hành trình học tiếng Anh</p>
+                </div>
+                
+                <div class="members-grid">
+                    <div class="member-card">
+                        <img src="https://scontent.fsgn5-10.fna.fbcdn.net/v/t39.30808-6/542588139_122115578504972174_5948352683748313731_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGr3kTwcVvpeJ7yVdVFDSCRZh77qR8WaJFmHvupHxZokeahOILLOvtPyILo25dcu5pycnMq1pOlmDpAlRhzn1Hb&_nc_ohc=F4dZp_R40o8Q7kNvwF-uG3q&_nc_oc=AdlqHU8qkEKUCy_Y8362b1AdkyIaHjDm80jsMQPZKD7hJJo0dyHsKs1dodwYJv2DPkk&_nc_zt=23&_nc_ht=scontent.fsgn5-10.fna&_nc_gid=WcNcNeA7BZnbVysqvtfqxw&oh=00_Afud_M5CKxjuEsbwfM7W5p158a9IyIZIR-rcVZIz2MMXWQ&oe=698A5706" alt="Chủ nhiệm CLB" class="member-img" loading="lazy">
+                        <div class="member-info">
+                            <h3 class="member-name">Nguyễn Thị Thúy Quỳnh</h3>
+                            <p class="member-position">Chủ nhiệm CLB</p>
+                            <p class="member-desc">Phụ trách chính, điều phối các hoạt động của câu lạc bộ</p>
+                        </div>
+                    </div>
+                   
+                    <div class="member-card">
+                        <img src="https://scontent.fsgn5-10.fna.fbcdn.net/v/t39.30808-6/544566662_122115578540972174_6559226576804086482_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGrLucu8Yl-ZxmKoTQjwz367-2oUKHxcwzv7ahQofFzDDDOHrmhfZm9ac1MnH1zeXDh5wjPvqPuE8Um4aBzqPh_&_nc_ohc=XOMi66mn5xAQ7kNvwHPsqmB&_nc_oc=AdnzRJWhIOwAdvkPqG2AQ_88KDMlOn1T8VeBV2GM5gTYl8RO8IgMOFvIgd0v753RTRU&_nc_zt=23&_nc_ht=scontent.fsgn5-10.fna&_nc_gid=jo6psRQ1OdYCq9e5_yWKkw&oh=00_Afu_-hC-MHUp7v2xDSaiK5AYzVSuBI1ppnmzxN38bgozyA&oe=698A8204" alt="Phó chủ nhiệm" class="member-img" loading="lazy">
+                        <div class="member-info">
+                            <h3 class="member-name">Phan Hồng Linh</h3>
+                            <p class="member-position">Phó Chủ nhiệm CLB</p>
+                            <p class="member-desc">Hỗ trợ điều phối và quản lý các hoạt động hàng tuần</p>
+                        </div>
+                    </div>
+                    
+                    <div class="member-card">
+                        <img src="https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/544497710_122115578378972174_2301364840910569334_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFJdw8Mcj_7HyzhrL68t6jGftlY6xpAy3l-2VjrGkDLeYYShxBmTam8eicM9bX7fdGsNdxoj25VtOnPC_y3aeEK&_nc_ohc=HniYOsCDxEsQ7kNvwHeHbui&_nc_oc=AdluOdqWylxU_PSfJ52tv1aoJwlAyixm303WpexgagPX7Yw_TW5kvo-8dXi-bkBiV1s&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=dCW8eO6DeHfASDH1V4t39w&oh=00_AfsbG5jq89BN6MT3cN1lPR664K2folVGj60dCDNS8AAWQA&oe=698A7C90" alt="Trưởng khoa tiếng anh" class="member-img" loading="lazy">
+                        <div class="member-info">
+                            <h3 class="member-name">Võ Thị Ánh Loan</h3>
+                            <p class="member-position">Trưởng khoa tiếng anh</p>
+                            <p class="member-desc">Phụ trách nội dung học thuật và chương trình giảng dạy</p>
+                        </div>
+                    </div>
+  
+                    <div class="member-card">
+                        <img src="https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/559671593_122123937686972174_325722754606581868_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeHEUbAdyftrO1019J87Ms17Lo11UcfzylcujXVRx_PKVyAuBrRgsv6a3TQweL0iAV2DAaTITeZOd1M9Zn3pCvDS&_nc_ohc=YkGGycLsUPgQ7kNvwHB2fwH&_nc_oc=AdnL8nOMWwDKtVpnD-6b_pp4DfBQDByevN_3mys5b7ucCAqM7lYaZPkhMFoWVEQVG8E&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=o8T4IeOXkWu_6Tbv0NsF0Q&oh=00_Aftj0IK5pngCFoS8CWWYi5c-805TlZIeTRJVJPd5JEILUA&oe=698A7D14" alt="Giáo viên Tiếng Anh" class="member-img" loading="lazy">
+                        <div class="member-info">
+                            <h3 class="member-name">Giáo viên Tiếng Anh</h3>
+                            <p class="member-position">Đội ngũ giáo viên</p>
+                            <p class="member-desc">Các giáo viên hỗ trợ và hướng dẫn học sinh trong các buổi sinh hoạt</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EnglishSpeakingClub</h3>
+                    <p>Câu lạc bộ tiếng Anh - Trường THPT Nam Kỳ Khởi Nghĩa</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/17umk8AkDJ/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Liên kết nhanh</h3>
+                    <a href="index.html#home">Trang chủ</a>
+                    <a href="index.html#about">Giới thiệu CLB</a>
+                    <a href="members.html">Thành viên</a>
+                    <a href="index.html#contact">Liên hệ & Đăng ký</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Thông tin liên hệ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 269/8 Nguyễn Thị Nhỏ, P16, Q11</p>
+                    <p><i class="fas fa-envelope"></i> englishclub@nkhn.edu.vn</p>
+                    <p><i class="fas fa-phone"></i> 028 3969 2022</p>
+                    <p><i class="fas fa-clock"></i> Thứ 7 hàng tuần, 14:00 - 16:00</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2025 EnglishSpeakingClub - Trường THPT Nam Kỳ Khởi Nghĩa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
